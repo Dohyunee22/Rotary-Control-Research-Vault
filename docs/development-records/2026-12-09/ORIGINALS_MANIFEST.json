@@ -1,0 +1,58 @@
+[
+  {
+    "original_name": "AccessibleDial_BLE_20261207_VERIFIED_fe0ca984.zip",
+    "local_backup": "01_AccessibleDial_BLE_20261207_VERIFIED_fe0ca984.zip",
+    "bytes": 6305542,
+    "sha256": "fe0ca9849f24d846f9007b79635a376151939b11474df5e8cd12776694e71ee8",
+    "description": "BLE 통합 보관본, 공동 개발 자료 포함"
+  },
+  {
+    "original_name": "AccessibleDial_Angle_Input_Porting_Kit_V2(1).zip",
+    "local_backup": "02_AccessibleDial_Angle_Input_Porting_Kit_V2(1).zip",
+    "bytes": 125230,
+    "sha256": "68465ba206aaa4978cee64675dfd16b6b878c35b07ae0cc15a2b7b79e2e1cd5b",
+    "description": "각도 입력 포팅 키트 V2"
+  },
+  {
+    "original_name": "AccessibleDial_BLE_Original_Source_Reference.zip",
+    "local_backup": "03_AccessibleDial_BLE_Original_Source_Reference.zip",
+    "bytes": 15424,
+    "sha256": "abc86ea2b884411e238579e33054cc14c63df6ea4332f1baa726f44292faa9c7",
+    "description": "BLE 통신 관련 원본 파일 발췌 및 안내"
+  },
+  {
+    "original_name": "Accessible_Dial_Technical_Seminar_Corrected(1).pptx",
+    "local_backup": "04_Accessible_Dial_Technical_Seminar_Corrected(1).pptx",
+    "bytes": 5567558,
+    "sha256": "8f110dda2be0884b99659b3c434bba13ebe730ee6bf36aabe6b5408c83dc337a",
+    "description": "사용자 제공 29장 기술 발표자료, 공동 결과물"
+  },
+  {
+    "original_name": "2조-결과보고-Accessible-Dial.pdf",
+    "local_backup": "05_report.pdf",
+    "bytes": 1543553,
+    "sha256": "7300eb18a31303cc66a04c3a5e29a431137855128b6d1bbbd7d8c42fd551fad8",
+    "description": "보관된 결과보고 PDF 버전, 최종 제출 여부 미확인"
+  },
+  {
+    "original_name": "original-ui-board.png",
+    "local_backup": "06_original-ui-board.png",
+    "bytes": 704579,
+    "sha256": "61c86968f982165f408b2d6841728319edbdd7085b21c7ec2cf3ca8b40b0133b",
+    "description": "원본 UI 보드 이미지"
+  },
+  {
+    "original_name": "AccessibleDial_BLE_Documentation_20261209.py",
+    "local_backup": "07_AccessibleDial_BLE_Documentation_20261209.py",
+    "bytes": 10020,
+    "sha256": "ef7a8a7adf297ab11713cc1938afde5d5512ac77694101a0f4e14b6fa8427587",
+    "description": "BLE 문서 반영 스크립트, 원격 실행 성공 미확인"
+  },
+  {
+    "original_name": "붙여넣은 마크다운(20261209-062417).md",
+    "local_backup": "08_terminal-transcript.md",
+    "bytes": 11941,
+    "sha256": "55e1ff4b6afc0e7b4a1b5b585765275503d13c560bddf6e5c59d05e15626e586",
+    "description": "사용자 제공 12월 9일 터미널 기록, 로컬 보관 전용"
+  }
+]

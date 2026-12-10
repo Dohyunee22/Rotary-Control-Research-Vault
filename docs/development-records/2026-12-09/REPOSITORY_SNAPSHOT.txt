@@ -1,0 +1,5 @@
+Repository: Dohyunee22/Adaptive-Interface-Engineering
+Base branch: portfolio-clean-20261207-220617
+Base commit: 5eeb880cbf8037f905f620c34f01049986e93788
+Capture timestamp (UTC): 20261209T073014Z
+Note: this is a current snapshot, not proof of first disclosure.
