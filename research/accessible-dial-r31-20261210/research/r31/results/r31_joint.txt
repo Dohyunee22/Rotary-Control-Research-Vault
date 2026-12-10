@@ -1,0 +1,68 @@
+PASS l0_s10_r0: required phases, exact observer faults/recovery, active editing coverage
+PASS l0_s10_r1: required phases, exact observer faults/recovery, active editing coverage
+PASS l0_s1_r0: required phases, exact observer faults/recovery, active editing coverage
+PASS l0_s1_r1: required phases, exact observer faults/recovery, active editing coverage
+PASS l0_s25_r0: required phases, exact observer faults/recovery, active editing coverage
+PASS l0_s25_r1: required phases, exact observer faults/recovery, active editing coverage
+PASS l100_s10_r0: required phases, exact observer faults/recovery, active editing coverage
+PASS l100_s10_r1: required phases, exact observer faults/recovery, active editing coverage
+PASS l100_s1_r0: required phases, exact observer faults/recovery, active editing coverage
+PASS l100_s1_r1: required phases, exact observer faults/recovery, active editing coverage
+PASS l100_s25_r0: required phases, exact observer faults/recovery, active editing coverage
+PASS l100_s25_r1: required phases, exact observer faults/recovery, active editing coverage
+PASS l50_s10_r0: required phases, exact observer faults/recovery, active editing coverage
+PASS l50_s10_r1: required phases, exact observer faults/recovery, active editing coverage
+PASS l50_s1_r0: required phases, exact observer faults/recovery, active editing coverage
+PASS l50_s1_r1: required phases, exact observer faults/recovery, active editing coverage
+PASS l50_s25_r0: required phases, exact observer faults/recovery, active editing coverage
+PASS l50_s25_r1: required phases, exact observer faults/recovery, active editing coverage
+{
+  "rows": 2934,
+  "eligible": 2862,
+  "anchors": 90,
+  "net_BASELINE": 90,
+  "path_BASELINE": 90,
+  "policy_NO_CHANGE": 424,
+  "q_policy_NO_CHANGE": 424,
+  "dephased_policy_NO_CHANGE": 424,
+  "q_vs_path_target_diff": 0,
+  "q_vs_dephased_target_diff": 0,
+  "virtual_diff_baseline": 250,
+  "net_STABLE": 2164,
+  "path_PATH_CAPACITY": 12,
+  "path_quarantines": 48,
+  "q_classified": 2340,
+  "q_disagreement": 0,
+  "policy_FAULT_REFERENCE": 12,
+  "q_policy_FAULT_REFERENCE": 12,
+  "dephased_policy_FAULT_REFERENCE": 12,
+  "path_QUARANTINED": 2292,
+  "policy_BASELINE_REFERENCE": 2076,
+  "q_policy_BASELINE_REFERENCE": 2076,
+  "dephased_policy_BASELINE_REFERENCE": 2076,
+  "path_STABLE": 334,
+  "net_COMMIT": 328,
+  "path_PATH_UNRESOLVED": 36,
+  "policy_HOLD": 306,
+  "q_policy_HOLD": 306,
+  "dephased_policy_HOLD": 306,
+  "net_AMBIGUOUS": 280,
+  "policy_DEADLINE_REFERENCE": 18,
+  "q_policy_DEADLINE_REFERENCE": 18,
+  "dephased_policy_DEADLINE_REFERENCE": 18,
+  "net_fault": 0,
+  "q_fault": 0,
+  "injected": 0,
+  "observer_recovered": 0,
+  "max_path_work": 8070,
+  "max_path_states": 50,
+  "max_deadline_observed_ms": 205,
+  "path_AMBIGUOUS": 72,
+  "path_COMMIT": 26,
+  "policy_RESEARCH_COMMIT": 26,
+  "q_policy_RESEARCH_COMMIT": 26,
+  "dephased_policy_RESEARCH_COMMIT": 26
+}
+PASS exact fault injection and same-segment recovery: 90
+PASS baseline replay identical before and after research (18 scenarios)
+PASS R3 and R3.1 manifests unchanged

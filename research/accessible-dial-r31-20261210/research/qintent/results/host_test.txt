@@ -1,0 +1,11 @@
+PASS baseline replay deterministic (6000 rows)
+PASS 3 unitary operators; 2000 density updates / trace, Hermiticity, 15 principal minors each
+PASS wrap, invalid, rebaseline, gap, timestamp, half-turn ambiguity
+PASS immutable replay trace; 60 simulated observer exceptions (offline)
+model,classified,correct,accuracy,mean_brier,confidence_ge_0.8
+coherent,5902,5530,0.9369705184683158,0.10057032412333865,5587
+dephased,5902,5496,0.931209759403592,0.10219533466438055,5579
+
+different predictions: 78 of 5902
+No human intent accuracy, target-device performance or quantum advantage established.
+PASS source manifest and baseline output unchanged; no firmware written

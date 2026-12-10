@@ -1,0 +1,18 @@
+{
+  "rows": 5778,
+  "eligible": 2700,
+  "r1_commit": 318,
+  "r1_ambiguous": 40,
+  "r1_fault": 0,
+  "r1_rebases": 18,
+  "q_classified": 2682,
+  "q_disagreement": 18,
+  "q_fault": 0,
+  "virtual_changes": 312,
+  "virtual_hold": 1246,
+  "virtual_diff_baseline": 56
+}
+PASS caught observer failures: 108
+PASS immutable traces; virtual output only
+PASS baseline replay identical before and after research (18 scenarios)
+PASS baseline files unchanged

@@ -1,0 +1,4 @@
+PASS rejects wrong_phase
+PASS rejects duplicate_timestamp
+PASS rejects missing_active_context
+PASS rejects truncated_phase

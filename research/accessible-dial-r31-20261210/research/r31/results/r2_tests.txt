@@ -1,0 +1,2 @@
+PASS 3 unitary operators; 2000 density updates / trace, Hermiticity, 15 principal minors each
+PASS wrap, invalid, rebaseline, gap, timestamp, half-turn ambiguity

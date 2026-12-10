@@ -1,0 +1,19 @@
+test_ack (test_consensus.Tests.test_ack) ... ok
+test_ack_permutations (test_consensus.Tests.test_ack_permutations) ... ok
+test_alias (test_consensus.Tests.test_alias) ... ok
+test_ambiguous_resolves (test_consensus.Tests.test_ambiguous_resolves) ... ok
+test_boundary_reverse (test_consensus.Tests.test_boundary_reverse) ... ok
+test_budget_capacity (test_consensus.Tests.test_budget_capacity) ... ok
+test_exhaustive_small (test_consensus.Tests.test_exhaustive_small) ... ok
+test_gap_recovery (test_consensus.Tests.test_gap_recovery) ... ok
+test_inconsistent (test_consensus.Tests.test_inconsistent) ... ok
+test_invalid (test_consensus.Tests.test_invalid) ... ok
+test_random_truth_inclusion (test_consensus.Tests.test_random_truth_inclusion) ... ok
+test_wrap (test_consensus.Tests.test_wrap) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.377s
+
+OK
+Exhaustive small-model sample checks: 5184
+Seeded truth-inclusion checks: 12000

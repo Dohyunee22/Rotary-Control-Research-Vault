@@ -1,0 +1,18 @@
+limit 0 1 0 PASS
+limit 0 1 1 PASS
+limit 0 10 0 PASS
+limit 0 10 1 PASS
+limit 0 25 0 PASS
+limit 0 25 1 PASS
+limit 100 1 0 PASS
+limit 100 1 1 PASS
+limit 100 10 0 PASS
+limit 100 10 1 PASS
+limit 100 25 0 PASS
+limit 100 25 1 PASS
+pending PASS
+ack PASS
+rebase PASS
+still PASS
+reconnect PASS
+PASS 17 integrated endpoint/synchronization scenarios (host only)

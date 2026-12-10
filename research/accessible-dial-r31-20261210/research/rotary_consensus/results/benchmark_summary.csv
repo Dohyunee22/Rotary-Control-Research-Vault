@@ -1,0 +1,5 @@
+scenario,samples,baseline_change,consensus_change,baseline_wrong_change,consensus_wrong_change,baseline_target_error,consensus_target_error,held,max_hypotheses,max_work
+bounded_noise,5760,678,649,5,0,19,143,219,50,250
+clean,5760,665,665,0,0,0,0,0,1,1
+threshold_jitter,800,40,0,40,0,800,0,800,35,175
+unique_gap,40,0,40,0,0,40,0,0,1,1

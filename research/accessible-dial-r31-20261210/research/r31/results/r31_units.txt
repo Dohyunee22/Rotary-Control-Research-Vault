@@ -1,0 +1,25 @@
+test_budget_capacity_recovery (__main__.PathTests.test_budget_capacity_recovery) ... ok
+test_certificate_random (__main__.PathTests.test_certificate_random) ... ok
+test_hidden_reversal_counterexample (__main__.PathTests.test_hidden_reversal_counterexample) ... ok
+test_invalid_gap (__main__.PathTests.test_invalid_gap) ... ok
+test_short_reversal_exact (__main__.PathTests.test_short_reversal_exact) ... ok
+test_small_exact_paths (__main__.PathTests.test_small_exact_paths) ... ok
+test_advisory_only_policy (__main__.PolicyTests.test_advisory_only_policy) ... ok
+test_commit_requires_certificate (__main__.PolicyTests.test_commit_requires_certificate) ... ok
+test_deadline_priority_and_latch (__main__.PolicyTests.test_deadline_priority_and_latch) ... ok
+test_fault_and_uncalibrated_score (__main__.PolicyTests.test_fault_and_uncalibrated_score) ... ok
+test_timestamp_rejected (__main__.PolicyTests.test_timestamp_rejected) ... ok
+test_cadence_invariance (__main__.TimeTests.test_cadence_invariance) ... ok
+test_density_after_irregular_time (__main__.TimeTests.test_density_after_irregular_time) ... ok
+test_malformed_inputs (__main__.TimeTests.test_malformed_inputs) ... ok
+test_piecewise_aligned_reversal (__main__.TimeTests.test_piecewise_aligned_reversal) ... ok
+test_window_and_gaps (__main__.TimeTests.test_window_and_gaps) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.269s
+
+OK
+Certificate stress / certified: 2000 1315
+Exact path / independent ordered sequence checks: 2592
+Cadence comparisons: 21 speed/coherence combinations x 6 periods
+Timed observer: 1000 irregular samples / 15000 principal minors

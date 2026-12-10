@@ -1,0 +1,82 @@
+R31_VALIDATION_KR.md: OK
+INTEGRATED_RESEARCH_KR.md: OK
+AccessibleDial_R31_Engineering_Guide_KR.md: OK
+research/rotary_consensus/RESEARCH_KR.md: OK
+research/rotary_consensus/src/consensus.py: OK
+research/rotary_consensus/tests/test_consensus.py: OK
+research/rotary_consensus/results/benchmark_summary.csv: OK
+research/rotary_consensus/results/unit_tests.txt: OK
+research/qintent/RESEARCH_KR.md: OK
+research/qintent/src/qintent.py: OK
+research/qintent/src/analyze.py: OK
+research/qintent/src/replay.cpp: OK
+research/qintent/results/benchmark.csv: OK
+research/qintent/results/host_test.txt: OK
+research/integrated/SOURCE_PROVENANCE.txt: OK
+research/integrated/analyze.py: OK
+research/integrated/replay.cpp: OK
+research/integrated/results/joint_summary.json: OK
+research/integrated/results/joint_test.txt: OK
+research/r31/models.py: OK
+research/r31/analyze.py: OK
+research/r31/replay.cpp: OK
+research/r31/test_r31.py: OK
+research/r31/test_acceptance.py: OK
+research/r31/results/r31_units.txt: OK
+research/r31/results/r31_acceptance.txt: OK
+research/r31/results/r31_joint.txt: OK
+research/r31/results/r31_summary.json: OK
+research/r31/results/r31_trace.csv: OK
+research/r31/results/r1_tests.txt: OK
+research/r31/results/r2_tests.txt: OK
+research/r31/results/endpoint_tests.txt: OK
+research/r31/results/ui_tests.txt: OK
+research/r31/results/receiver_tests.txt: OK
+test_ack (test_consensus.Tests.test_ack) ... ok
+test_ack_permutations (test_consensus.Tests.test_ack_permutations) ... ok
+test_alias (test_consensus.Tests.test_alias) ... ok
+test_ambiguous_resolves (test_consensus.Tests.test_ambiguous_resolves) ... ok
+test_boundary_reverse (test_consensus.Tests.test_boundary_reverse) ... ok
+test_budget_capacity (test_consensus.Tests.test_budget_capacity) ... ok
+test_exhaustive_small (test_consensus.Tests.test_exhaustive_small) ... ok
+test_gap_recovery (test_consensus.Tests.test_gap_recovery) ... ok
+test_inconsistent (test_consensus.Tests.test_inconsistent) ... ok
+test_invalid (test_consensus.Tests.test_invalid) ... ok
+test_random_truth_inclusion (test_consensus.Tests.test_random_truth_inclusion) ... ok
+test_wrap (test_consensus.Tests.test_wrap) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.348s
+
+OK
+Exhaustive small-model sample checks: 5184
+Seeded truth-inclusion checks: 12000
+PASS 3 unitary operators; 2000 density updates / trace, Hermiticity, 15 principal minors each
+PASS wrap, invalid, rebaseline, gap, timestamp, half-turn ambiguity
+test_budget_capacity_recovery (__main__.PathTests.test_budget_capacity_recovery) ... ok
+test_certificate_random (__main__.PathTests.test_certificate_random) ... ok
+test_hidden_reversal_counterexample (__main__.PathTests.test_hidden_reversal_counterexample) ... ok
+test_invalid_gap (__main__.PathTests.test_invalid_gap) ... ok
+test_short_reversal_exact (__main__.PathTests.test_short_reversal_exact) ... ok
+test_small_exact_paths (__main__.PathTests.test_small_exact_paths) ... ok
+test_advisory_only_policy (__main__.PolicyTests.test_advisory_only_policy) ... ok
+test_commit_requires_certificate (__main__.PolicyTests.test_commit_requires_certificate) ... ok
+test_deadline_priority_and_latch (__main__.PolicyTests.test_deadline_priority_and_latch) ... ok
+test_fault_and_uncalibrated_score (__main__.PolicyTests.test_fault_and_uncalibrated_score) ... ok
+test_timestamp_rejected (__main__.PolicyTests.test_timestamp_rejected) ... ok
+test_cadence_invariance (__main__.TimeTests.test_cadence_invariance) ... ok
+test_density_after_irregular_time (__main__.TimeTests.test_density_after_irregular_time) ... ok
+test_malformed_inputs (__main__.TimeTests.test_malformed_inputs) ... ok
+test_piecewise_aligned_reversal (__main__.TimeTests.test_piecewise_aligned_reversal) ... ok
+test_window_and_gaps (__main__.TimeTests.test_window_and_gaps) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 2.133s
+
+OK
+Certificate stress / certified: 2000 1315
+Exact path / independent ordered sequence checks: 2592
+Cadence comparisons: 21 speed/coherence combinations x 6 periods
+Timed observer: 1000 irregular samples / 15000 principal minors
+
+PASS independent model tests only (no C++ replay, device or network tests)
