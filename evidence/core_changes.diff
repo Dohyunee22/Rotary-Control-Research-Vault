@@ -1,0 +1,90 @@
+--- a/firmware/HapticKnobAutoTune/src/accessible_kit/dial_logic.h
++++ b/firmware/HapticKnobAutoTune/src/accessible_kit/dial_logic.h
+@@ -1,15 +1,24 @@
+ #pragma once
+ #include <cmath>
+ #include <algorithm>
++#include <stdint.h>
+ #include "calm_input.h"
+ struct DialLogic {
+     int value=0, step=1;
+     double previous=0, residual=0, endpointResidual=0;
+     bool initialized=false;
+-    void sync(int actual){ value=actual; residual=0; endpointResidual=0; initialized=false; }
++    uint32_t syncRevision=0; // Changes only on authoritative rebase/profile reset.
++    void sync(int actual){ ++syncRevision; value=actual; residual=0; endpointResidual=0; initialized=false; }
+     // A routine read of the same applied value must not reset angle accumulation.
+     void observe(int oldActual,int newActual,bool sameSession){if(!sameSession||oldActual!=newActual)sync(newActual);}
+-    bool profile(int s){ if(s!=1 && s!=10 && s!=25) return false; step=s; residual=0; endpointResidual=0; initialized=false; return true; }
++    bool profile(int s){ if(s!=1 && s!=10 && s!=25) return false; ++syncRevision; step=s; residual=0; endpointResidual=0; initialized=false; return true; }
++    // Target changes caused by local clicks preserve inward fractional travel.
++    // A saturated target discards outward travel, including overshoot from the last sample.
++    void observeTarget(int target){
++        if(value!=target)endpointResidual=0;
++        value=target;
++        if((value==100&&residual>0)||(value==0&&residual<0))residual=0;
++    }
+     int move(int clicks) const {
+         int v=value;
+         for(int i=0;i<std::min(100, std::abs(std::max(-100, std::min(100, clicks))));++i){
+@@ -27,6 +36,7 @@
+         if(d>180)d-=360;
+         if(d< -180)d+=360;
+         if(std::abs(d)==180){residual=0;endpointResidual=0;return false;}
++        if(d==0)return true; // Still samples must not discard end-stop accumulation.
+         if((value==100&&d>0)||(value==0&&d<0)){
+             residual=0;endpointResidual+=d;
+             clicks=static_cast<int>(endpointResidual/30.0);
+--- a/firmware/HapticKnobAutoTune/src/accessible_kit/angle_port.h
++++ b/firmware/HapticKnobAutoTune/src/accessible_kit/angle_port.h
+@@ -7,20 +7,22 @@
+ class Adapter {
+     AngleInput source; DialLogic dial;
+     bool tracking=false, bright=false, reversed=false;
+-    int profile=10; uint32_t last=0; uint16_t motionRef=0;
++    int profile=10; uint32_t last=0, revision=0; uint16_t motionRef=0;
+ public:
++    // Called after application processing to discard outward overshoot immediately.
++    void observeTarget(int desired){if(tracking&&bright)dial.observeTarget(desired);}
+     void reset(){ source.reset(dial); tracking=false; }
+     Event sample(int raw, uint32_t ms, bool valid, bool brightness=false,
+-                 int step=1, bool reverse=false){
+-        if(!valid || raw<0 || raw>=4096 || (step!=1&&step!=10&&step!=25)){
++                 int step=1, bool reverse=false, int desired=50, uint32_t syncRevision=0){
++        if(!valid || raw<0 || raw>=4096 || (step!=1&&step!=10&&step!=25) || (brightness&&(desired<0||desired>100))){
+             reset();return {Status::Invalid,0,false};
+         }
+         const int nextProfile=brightness?step:10;
+         const bool baseline=!tracking || uint32_t(ms-last)>100u ||
+-            bright!=brightness || profile!=nextProfile || reversed!=reverse;
++            bright!=brightness || profile!=nextProfile || reversed!=reverse || revision!=syncRevision;
+         if(baseline){reset();motionRef=uint16_t(raw);}
+-        bright=brightness;profile=nextProfile;reversed=reverse;
+-        dial.value=50;dial.step=profile;
++        bright=brightness;profile=nextProfile;reversed=reverse;revision=syncRevision;
++        dial.observeTarget(brightness?desired:50);dial.step=profile;
+         int clicks=0;
+         if(!source.update(dial,uint16_t(raw),ms,true,reverse,clicks)){
+             reset();return {Status::Invalid,0,false};
+--- a/firmware/HapticKnobAutoTune/src/accessible_kit/AngleReplay.hpp
++++ b/firmware/HapticKnobAutoTune/src/accessible_kit/AngleReplay.hpp
+@@ -13,12 +13,18 @@
+   bool gap=seen && uint32_t(t-lastSample)>100u;
+   if(gap||!valid||raw<0||raw>=4096){port.reset();rotary.cancel();sensorHealth=invalidHealth;}
+   advance(t);
+-  event=port.sample(raw,t,valid!=0,rotary.brightnessMode(),dial.step,reverse!=0);
++  // Pending requests intentionally use the latest local target, not stale readback.
++  // Authoritative sync/profile changes reset the input baseline, ordinary ACKs do not.
++  if(!link||queryPending||studioJournal.active)port.reset();
++  event=port.sample(raw,t,valid!=0,rotary.brightnessMode(),dial.step,reverse!=0,
++                    dial.value,dial.syncRevision);
+   seen=true;lastSample=t;
+   if(event.status==AnglePort::Status::Invalid){sensorHealth=invalidHealth;rotary.cancel();advance(t);return 0;}
+   sensorHealth=ReportHardware::SensorHealth::Healthy;
+   if(event.motion){motion(t);}
+   if(event.clicks){turn(event.clicks,t);}else{advance(t);}
++  // A click can reach a boundary during this sample. Remove outward overshoot now.
++  if(rotary.brightnessMode())port.observeTarget(dial.value);
+   return event.clicks;
+ }
+ int replayStatus(){return int(event.status);}

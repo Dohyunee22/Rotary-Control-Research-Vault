@@ -1,0 +1,4 @@
+file	path_in_release
+dial_logic.h	firmware/HapticKnobAutoTune/src/accessible_kit/dial_logic.h
+angle_port.h	firmware/HapticKnobAutoTune/src/accessible_kit/angle_port.h
+AngleReplay.hpp	firmware/HapticKnobAutoTune/src/accessible_kit/AngleReplay.hpp

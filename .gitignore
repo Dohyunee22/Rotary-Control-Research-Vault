@@ -1,0 +1,8 @@
+*.zip
+*.apk
+*.bin
+*.elf
+.env
+.DS_Store
+core.*
+/reproduction/
